@@ -1,0 +1,106 @@
+# Jarvis sozlamalari. O'zgartirgach dasturni qayta ishga tushiring.
+# Masofalar "kaft" birligida: 1.0 = bilakdan o'rta barmoq asosigacha bo'lgan masofa.
+
+camera:
+  source: 0            # 0 = laptop kamerasi; telefon: "http://TELEFON_IP:8080/video"
+  width: 640
+  height: 480
+  fps: 30
+  mirror: true         # ko'zgu ko'rinishi (chapga siltasangiz ekranda ham chapga)
+
+model:
+  path: models/hand_landmarker.task   # yo'q bo'lsa avtomatik yuklanadi
+  num_hands: 2
+  min_detection_confidence: 0.6
+  min_presence_confidence: 0.6
+  min_tracking_confidence: 0.5
+
+filter:                # One Euro filtr
+  min_cutoff: 1.5      # harakat (kursor, skroll): kichik = silliqroq, lekin kechikadi
+  beta: 0.01           # katta = tez harakatda kamroq kechikish
+  d_cutoff: 1.0
+  pose_min_cutoff: 4.0 # poza (barmoq ochiq/yopiq, pinch): tezroq javob uchun kamroq silliqlash
+  pose_beta: 0.05
+
+performance:
+  idle_fps: 10         # qo'l ko'rinmaganda yoki uxlashda shuncha FPS (CPU tejash); 0 = o'chirish
+  idle_after: 1.5      # qo'l shuncha soniya ko'rinmasa sekin rejimga o'tadi
+
+gestures:
+  finger:              # barmoq ochiq/yopiq (bo'g'im burchaklari, gradus) + uchining bilakdan masofasi
+    bend_on: 155
+    bend_off: 125
+    reach_on: 1.25
+    reach_off: 1.10
+  thumb:               # bosh barmoq: burchak + uchining jimjiloq asosidan masofasi
+    bend_on: 145
+    bend_off: 120
+    out_on: 0.95
+    out_off: 0.75
+    up_max_angle: 55   # "bosh barmoq yuqoriga" uchun tikdan maksimal og'ish
+  pinch:               # bosh barmoq va ko'rsatkich uchlari masofasi
+    "on": 0.28         # shundan yaqin -> pinch yoqiladi
+    "off": 0.38        # shundan uzoq -> pinch o'chadi (histerezis)
+    min_index_reach: 1.1   # ko'rsatkich uchi kaftdan shundan uzoq bo'lsa (mushtni pinch deb olmaslik uchun)
+
+timing:                # soniya
+  enter_sec: 0.12      # rejimga kirish uchun ishorani ushlab turish
+  exit_sec: 0.3        # ishora shuncha vaqt o'zgarib tursa rejimdan chiqiladi
+  lost_sec: 0.3        # qo'l shuncha ko'rinmasa hamma tugma qo'yib yuboriladi
+  static_hold: 0.35    # 👍 va 🤙 uchun ushlab turish
+  static_cooldown: 1.3
+  sleep_hold: 0.8      # 2 ta ochiq kaft: uxlash/uyg'onish
+  mute_hold: 0.6       # 2 ta musht: ovozni o'chirish/yoqish
+  zoom_enter: 0.15
+
+volume:
+  step: 0.35           # qo'l shuncha kaft siljisa ovoz bir qadam o'zgaradi
+  percent: 5
+
+scroll:
+  gain: 4.0            # 1 kaft siljish ~ 4 chertish
+  accel: 0.3           # tez harakatda qo'shimcha tezlanish
+  deadzone: 0.25       # kaft/soniya: bundan sekin harakat e'tiborsiz (titrash)
+  max_per_frame: 6
+  natural: true        # true: qo'l pastga -> sahifa pastga suriladi (sensorli ekrandek)
+
+switch:                # ✋ ochiq kaft: oyna tanlash (asosiy usul)
+  enabled: true
+  enter_sec: 0.25      # kaftni shuncha ushlab turgach rejim yoqiladi
+  step: 0.9            # qo'l shuncha kaft o'ngga/chapga surilsa -> keyingi/oldingi oyna
+  vertical: 1.2        # shuncha yuqoriga -> barcha oynalar, pastga -> yopish
+  vertical_cooldown: 0.4   # yuqoriga/pastga harakatlar orasidagi minimal vaqt (s)
+
+swipe:                 # 3 barmoq siltash (eski usul; o'chirish: enabled: false)
+  enabled: true
+  distance: 1.6        # kaft
+  window: 0.5          # shu vaqt ichida
+  dominance: 1.5
+  cooldown: 0.8
+  # amallar: overview | overview_close | window_next | window_prev | workspace_left | workspace_right | none
+  up: overview
+  down: overview_close
+  left: window_prev
+  right: window_next
+
+cursor:                # L shakl (bosh barmoq + ko'rsatkich): kursor
+  enabled: true
+  speed: 900           # 1 kaft siljish = 900 piksel
+  accel: 0.4
+  deadzone: 0.004
+  drag_hold: 0.4       # pinchni shuncha ushlab tursa drag
+  freeze_sec: 0.12     # pinch paytida kursor sakramasligi uchun qisqa to'xtash
+  right_click_max: 0.8
+
+zoom:                  # 2 qo'lda pinch
+  step: 0.15           # qo'llar orasidagi masofa ~16% o'zgarsa 1 qadam
+  method: ctrl_scroll  # ctrl_scroll | ctrl_keys
+
+apps:
+  telegram: [telegram-desktop, org.telegram, telegram]
+
+input:
+  backend: auto        # auto (portal, bo'lmasa uinput) | portal | uinput | none
+  token_file: ~/.local/state/jarvis/portal.token
+
+notify: true           # uxlash/uyg'onishda bildirishnoma

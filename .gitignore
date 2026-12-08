@@ -1,0 +1,12 @@
+# yig'ilgan fayllar
+c/build/
+# virtual muhit va keshlar
+jarvisvenv/
+venv/
+__pycache__/
+*.pyc
+# MediaPipe modeli (birinchi ishga tushishda avtomatik yuklanadi)
+models/*.task
+# jurnallar va qulflar
+*.log
+.*.lock

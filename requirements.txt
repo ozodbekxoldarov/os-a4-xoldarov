@@ -1,0 +1,5 @@
+mediapipe==1.2.3
+jeepney>=0.9
+PyYAML>=6.0
+# Zaxira backend (faqat /dev/uinput ruxsati sozlangan bo'lsa kerak):
+# evdev>=1.7
